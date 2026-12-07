@@ -46,6 +46,13 @@ html {
   scroll-behavior: smooth;
 }
 
+/* The header swaps between the white logo (over the hero) and the color
+   logo (on the solid white bar) following its own text color state. */
+header.text-white .logo-on-light,
+header.text-ink .logo-on-dark {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
