@@ -19,9 +19,9 @@ export const company = {
 } as const;
 
 export const contact = {
-  phone: "+598 94 846 733",
-  phoneHref: "tel:+59894846733",
-  whatsapp: "+598 96 797 242",
+  phone: "+598 94 944 372",
+  phoneHref: "tel:+59894944372",
+  whatsapp: "+598 94 944 372",
   hours: [
     { days: "Lunes a viernes", time: "09:00 — 17:00" },
     { days: "Sábados", time: "08:00 — 13:00" },
