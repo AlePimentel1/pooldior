@@ -248,7 +248,7 @@ export const reviewScore = {
 } as const;
 
 /** Número de WhatsApp en formato E.164 sin símbolos, para armar enlaces wa.me. */
-export const whatsappNumber = "59896797242";
+export const whatsappNumber = "59894944372";
 
 /**
  * WhatsApp es el ÚNICO canal de captación del sitio: la empresa no lee el mail,
@@ -267,7 +267,7 @@ const greeting = `Hola ${company.name}`;
 
 export const waMessages = {
   /** Consulta general: header, footer y página de contacto. */
-  general: `${greeting}, quiero hacerles una consulta.`,
+  general: `Hola, ${company.name}. Quisiera consultar por las piscinas y los servicios que brindan`,
   /** Intención de compra sin modelo definido todavía. */
   cotizacion: `${greeting}, quiero cotizar una piscina. ¿Me pasan información?`,
   /** Página de servicios y CTA de servicios. */
