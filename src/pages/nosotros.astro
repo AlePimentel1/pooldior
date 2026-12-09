@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import TestimonialCard from "../components/TestimonialCard.astro";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
-import { company, warranty, models, reviews, reviewScore, contact, waMessages } from "../data/site";
+import { company, warranty, models, reviews, reviewScore, waMessages } from "../data/site";
 
 /**
  * Sin línea de tiempo inventada y sin "+500 piscinas instaladas": no hay
@@ -89,12 +89,6 @@ const featuredReviews = reviews.slice(0, 2);
       </h2>
       <div class="flex flex-wrap gap-3">
         <WhatsAppButton message={waMessages.general} label="Escribirnos por WhatsApp" />
-        <a
-          href={contact.phoneHref}
-          class="tnum inline-flex min-h-11 items-center rounded-md border border-pool-300 px-7 py-3.5 text-sm font-semibold text-pool-700 transition-colors hover:border-pool-500 hover:bg-white"
-        >
-          {contact.phone}
-        </a>
       </div>
     </div>
   </section>

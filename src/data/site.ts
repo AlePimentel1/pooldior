@@ -12,9 +12,9 @@ export const company = {
   name: "PoolDior",
   since: 2014,
   claim: "Disfrutá de tu piscina todo el año",
-  /** Verificado: texto literal de la sección "Sobre Nosotros" del sitio real. */
+  /** Basado en la sección "Sobre Nosotros" del sitio real; "espacio de placer deseado" cambiado a pedido del cliente (09/12/2026). */
   about:
-    "Somos la única empresa integral en fabricación de piscinas en Uruguay, colocación y mantenimiento desde el año 2014. Nos dedicamos a la fabricación de piscinas en fibra de vidrio, colocación, mantenimiento y servicio técnico en todo el país. Evaluamos el terreno, sugerimos y te asesoramos para que logres tener el espacio de placer deseado y disfrutarlo todo el año.",
+    "Somos la única empresa integral en fabricación de piscinas en Uruguay, colocación y mantenimiento desde el año 2014. Nos dedicamos a la fabricación de piscinas en fibra de vidrio, colocación, mantenimiento y servicio técnico en todo el país. Evaluamos el terreno, sugerimos y te asesoramos para que logres tener el espacio que soñás y disfrutarlo todo el año.",
   coverage: "Todo el país",
 } as const;
 
@@ -22,6 +22,8 @@ export const contact = {
   phone: "+598 94 944 372",
   phoneHref: "tel:+59894944372",
   whatsapp: "+598 94 944 372",
+  /** Dato dado por la empresa (09/12/2026). Distinto de company.coverage: es dónde están, no a dónde llegan. */
+  location: "Ciudad de la Costa",
   hours: [
     { days: "Lunes a viernes", time: "09:00 — 17:00" },
     { days: "Sábados", time: "08:00 — 13:00" },
@@ -105,7 +107,7 @@ export const services: Service[] = [
     id: "asesoramiento",
     title: "Asesoramiento",
     description:
-      "Vamos a tu terreno y lo evaluamos antes de que firmes nada: qué modelo entra, dónde conviene ubicarlo y cómo se resuelve el acceso de la máquina.",
+      "Vamos a tu terreno y lo evaluamos antes de que firmes nada: qué modelo es el adecuado, dónde conviene ubicarlo y por dónde ingresa la maquinaria.",
     iconSrc: null,
   },
   {
@@ -126,7 +128,7 @@ export const services: Service[] = [
     id: "mantenimiento",
     title: "Mantenimiento",
     description:
-      "Limpieza, control del agua y puesta a punto de temporada, con plan semanal. Vos solo te encargás de disfrutarla.",
+      "Limpieza, control del agua y puesta a punto de temporada, con plan semanal. Vos solo te ocupás de usarla.",
     iconSrc: "/img/ic-mantenimiento.png",
   },
   {
@@ -154,96 +156,81 @@ export const equipment = [
 export interface Review {
   name: string;
   initials: string;
-  date: string;
-  isoDate: string;
   rating: number;
   quote: string;
 }
 
 /**
- * Reseñas REALES de Google, publicadas en el sitio actual mediante el widget
- * Trustindex. Transcritas textualmente, con corrección mínima de puntuación
- * y ortografía. No inventar, no agregar, no editar el sentido.
+ * Reseñas REALES de Google Maps (ficha "PoolDior - Piscinas y Spa"), las más
+ * recientes al 09/12/2026, ordenadas de la más nueva a la más vieja.
+ * Criterio: solo 4-5 estrellas y con texto. Transcritas textualmente, con
+ * corrección mínima de puntuación y ortografía. No inventar ni editar el sentido.
+ *
+ * Sin fechas a propósito: decisión del cliente, para que no se note la antigüedad.
+ * NUNCA incluir la reseña de Alessandro Pimentel.
  */
 export const reviews: Review[] = [
   {
-    name: "Michael D.",
-    initials: "MD",
-    date: "8 mar 2025",
-    isoDate: "2025-03-08",
+    name: "Roberto E.",
+    initials: "RE",
     rating: 5,
     quote:
-      "Quedamos muy conformes tanto con la gestión empresarial, como con el personal de obra: excelente equipo de trabajo, responsable, puntual, organizado y limpio. Ahora solo nos queda disfrutar de nuestro sueño hecho realidad.",
+      "¡Excelente servicio! Desde el día 1 al final. La opción de contratar la instalación con todo incluido es la mejor, dado que evita sorpresas al final. La piscina quedó impecable. Ya la estamos disfrutando. ¡Recomendable!",
   },
   {
-    name: "Gabriel D.",
-    initials: "GD",
-    date: "7 mar 2025",
-    isoDate: "2025-03-07",
+    name: "Matías S.",
+    initials: "MS",
     rating: 5,
     quote:
-      "Quedamos muy satisfechos y conformes con el trabajo realizado. El asesoramiento tanto antes como post venta fue muy bueno. Cumplieron con los plazos prometidos: en una semana estábamos disfrutando de la piscina.",
+      "Excelente servicio, colocación en tiempo récord y en 5 días tirándonos en la piscina con bomba de calor y un juego de luces que de noche nos hicieron el all inclusive. ¡Muchas gracias, muchachos!",
   },
   {
-    name: "Mercedes C.",
-    initials: "MC",
-    date: "1 mar 2025",
-    isoDate: "2025-03-01",
+    name: "Leonel S.",
+    initials: "LS",
     rating: 5,
     quote:
-      "Fue una de las mejores decisiones que tomamos para la casa. El asesoramiento, la instalación y luego el servicio post venta es destacable. También lo es la atención cálida y siempre estar atentos para solucionar cualquier cosa. Recomendables 100%.",
+      "El mejor lugar para comprar una piscina es PoolDior. Hace cinco años compré una de 7 × 3 m, desde la instalación, que fue muy profesional, y el respaldo post venta ha sido maravilloso. Siempre me han atendido y solucionado las consultas. Hace muy poco, por imprudencia mía, se trabó el motor: llamé a Gastón y en tres días tenía reparado el motor y todo funcionando correctamente. Si los tuviera que calificar, son 10 de 10. Muy profesionales. Gracias.",
   },
   {
-    name: "Andrea S.",
-    initials: "AS",
-    date: "19 feb 2025",
-    isoDate: "2025-02-19",
+    name: "Livia A.",
+    initials: "LA",
     rating: 5,
     quote:
-      "Muy buen servicio post venta. Se había trabado el motor de la piscina y muchos nos decían que lo teníamos que cambiar. Ellos nos mandaron un técnico y lo arregló. Nos ahorramos U$S 300. ¡Muy buen servicio!",
+      "Hace más de 12 años que PoolDior instaló mi piscina y desde entonces, todas las semanas, me hacen el mantenimiento con excelencia y enorme conocimiento técnico. Y ahora agregando nuevas comodidades. Es una empresa familiar súper responsable y totalmente recomendable, que ofrece todo lo mejor y nuevo del mercado en tema piscinas.",
   },
   {
-    name: "Pablo P.",
-    initials: "PP",
-    date: "10 feb 2025",
-    isoDate: "2025-02-10",
+    name: "Mauro M.",
+    initials: "MM",
+    rating: 5,
+    quote: "¡Excelente todo! Cumplidos los plazos y todo lo pactado de antemano. ¡Gracias!",
+  },
+  {
+    name: "Santiago P.",
+    initials: "SP",
     rating: 5,
     quote:
-      "Recomendables 100%. Todo muy bien: antes con el presupuesto, durante con la colocación y ahora con el mantenimiento — pasan todas las semanas y nosotros solo nos encargamos de disfrutarla. En breve los contrato para el deck.",
+      "Los contraté para instalar una piscina de 5,50 × 2,30 × 1,40 de profundidad. 100% recomendable. Gastón fue el primero en asesorarme y decidí llevar adelante el proyecto con él por la propuesta. Destaco la integridad del servicio, ya que se hizo cargo de retirar un árbol, el pozo, contratación de volquetas, agua y todo lo que era necesario. La cuadrilla de trabajo, 10 puntos, y en una semana estaba pronta. ¡Felicitaciones!",
   },
   {
-    name: "Santa M.",
-    initials: "SM",
-    date: "17 may 2025",
-    isoDate: "2025-05-17",
+    name: "Constantino L.",
+    initials: "CL",
+    rating: 5,
+    quote: "Excelente, unos genios. Trabajan muy bien y todo en tiempo y forma. Los recomiendo.",
+  },
+  {
+    name: "Mercedes O.",
+    initials: "MO",
     rating: 5,
     quote:
-      "Trabajo excelente. Gastón, súper cordial y atento. Colocamos clorador de sal y climatizador, y también contratamos el servicio de mantenimiento, con el cual van cumpliendo lo acordado.",
-  },
-  {
-    name: "Ramiro S.",
-    initials: "RS",
-    date: "16 may 2025",
-    isoDate: "2025-05-16",
-    rating: 5,
-    quote:
-      "Excelente calidad y precio. Dejaron todo súper prolijo y el dueño está siempre a disposición para lo que se necesite. El equipo de trabajo, también excelente. Lo recomiendo.",
-  },
-  {
-    name: "Pablo A.",
-    initials: "PA",
-    date: "3 feb 2025",
-    isoDate: "2025-02-03",
-    rating: 5,
-    quote: "¡Espectacular! Unos genios.",
+      "Excelente trabajo y excelente equipo, muy confiables. Todo según lo pactado. La atención de Gastón, 10 puntos, buscando siempre la solución y satisfacción del cliente. Los recomiendo y volvería a elegir.",
   },
 ];
 
+/** Datos de la ficha de Google Maps al 09/12/2026. Actualizar a mano. */
 export const reviewScore = {
-  average: 5,
-  /** Formateado para mostrar: num() colapsa el ",0" final y acá lo queremos. */
-  averageLabel: "5,0",
-  count: reviews.length,
+  average: 4.8,
+  averageLabel: "4,8",
+  count: 90,
   source: "Google",
 } as const;
 
@@ -273,7 +260,7 @@ export const waMessages = {
   /** Página de servicios y CTA de servicios. */
   servicios: `${greeting}, quiero consultar sobre mantenimiento o instalación de piscina.`,
   /** Visita al terreno para evaluar qué modelo entra. */
-  visita: `${greeting}, quiero coordinar una visita al terreno para saber qué piscina me entra.`,
+  visita: `${greeting}, quiero coordinar una visita al terreno para saber qué piscina va en mi terreno.`,
   /** Catálogo de modelos sin uno elegido. */
   modelos: `${greeting}, quiero ayuda para elegir el modelo de piscina que me conviene.`,
 } as const;

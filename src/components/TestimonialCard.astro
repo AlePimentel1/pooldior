@@ -39,9 +39,7 @@ const { review, featured = false } = Astro.props;
     </span>
     <span>
       <span class="block text-sm font-semibold text-ink">{review.name}</span>
-      <time datetime={review.isoDate} class="block text-xs text-ink/50">
-        {review.date} · Google
-      </time>
+      <span class="block text-xs text-ink/50">Reseña de Google</span>
     </span>
   </figcaption>
 </figure>
