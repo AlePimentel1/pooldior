@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://pooldior.com.uy',
+  site: 'https://pooldior.uy',
   vite: {
     plugins: [tailwindcss()],
     server: {
