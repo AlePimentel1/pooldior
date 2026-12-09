@@ -2,7 +2,7 @@
 import PoolPlan from "./PoolPlan.astro";
 import WhatsAppButton from "./WhatsAppButton.astro";
 import type { PoolModel } from "../data/site";
-import { num, surfaceArea, waModelMessage } from "../data/site";
+import { gelCoatColors, num, surfaceArea, waModelMessage } from "../data/site";
 
 interface Props {
   model: PoolModel;
@@ -25,6 +25,18 @@ const dims = `${num(model.length)} × ${num(model.width)}`;
       <p class="text-xs font-medium text-pool-700">{shapeLabel}</p>
       <p class="tnum mt-0.5 font-display text-lg text-ink">{dims}</p>
       <p class="tnum mt-0.5 text-xs text-ink/55">Profundidad {num(model.depth)} m</p>
+      <ul class="mt-2.5 flex gap-1.5" aria-label="Colores disponibles">
+        {
+          gelCoatColors.map((color) => (
+            <li
+              class="h-4 w-4 rounded-full ring-1 ring-inset ring-ink/15"
+              style={`background-color:${color.hex}`}
+              title={color.label}
+              aria-label={color.label}
+            />
+          ))
+        }
+      </ul>
     </div>
     <div class="text-right">
       <p class="tnum font-semibold text-pool-700">{num(surfaceArea(model))} m²</p>

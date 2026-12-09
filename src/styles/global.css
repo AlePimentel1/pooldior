@@ -105,24 +105,53 @@ body {
    Todos los modelos se dibujan en el mismo viewBox, así que quedan a escala
    relativa real entre sí: la 8x4 se ve más grande que la 4,6x2,1 porque lo es.
    -------------------------------------------------------------------------- */
-.plan-shape {
-  fill: color-mix(in srgb, var(--color-pool-500) 24%, transparent);
-  stroke: var(--color-pool-600);
-  stroke-width: 5;
-}
-
-.plan-inner {
+.plan-coping {
   fill: none;
-  stroke: var(--color-pool-600);
-  stroke-width: 2;
-  opacity: 0.45;
+  stroke: #ffffff;
 }
 
-.plan-center {
-  stroke: var(--color-pool-700);
-  stroke-width: 1.5;
-  stroke-dasharray: 26 9 5 9;
-  opacity: 0.35;
+.plan-coping-edge {
+  fill: none;
+  stroke: var(--color-pool-200);
+}
+
+.plan-shadow {
+  flood-color: var(--color-pool-950);
+  flood-opacity: 0.22;
+}
+
+.plan-water-light {
+  stop-color: var(--color-pool-400);
+}
+
+.plan-water-deep {
+  stop-color: var(--color-pool-700);
+}
+
+/* Peldaños: el 1 es el más alto (más claro), el 3 el más profundo. */
+.plan-tread {
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-opacity: 0.85;
+}
+
+.plan-tread-1 {
+  fill: var(--color-pool-100);
+}
+
+.plan-tread-2 {
+  fill: var(--color-pool-200);
+}
+
+.plan-tread-3 {
+  fill: var(--color-pool-300);
+}
+
+.plan-water-rim {
+  fill: none;
+  stroke: var(--color-pool-300);
+  stroke-width: 7;
+  opacity: 0.55;
 }
 
 .plan-dim {

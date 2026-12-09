@@ -11,62 +11,144 @@ const { model, class: className } = Astro.props;
 
 /**
  * Todos los modelos se dibujan en el MISMO viewBox y con la MISMA escala
- * (100 unidades = 1 metro), así que las piscinas quedan comparables entre sí
+ * (90 unidades = 1 metro), así que las piscinas quedan comparables entre sí
  * de un vistazo. Ese es el punto: quien duda entre la 6x3 y la 7x3 ve la
  * diferencia, no la lee.
+ *
+ * El estilo replica el de las piscinas reales de PoolDior: coronamiento
+ * blanco con sombra, agua en degradé y zona de escalones más clara.
  */
-const UNITS_PER_M = 100;
+const UNITS_PER_M = 90;
 const VB_W = 860;
 const VB_H = 540;
 const CENTER_X = VB_W / 2;
-const CENTER_Y = 230;
+const CENTER_Y = 225;
 
-const w = model.length * UNITS_PER_M;
-const h = model.width * UNITS_PER_M;
+/** Ancho visible del coronamiento (borde blanco) alrededor del agua. */
+const COPING = 30;
 
-const x = CENTER_X - w / 2;
-const y = CENTER_Y - h / 2;
+const L = model.length * UNITS_PER_M;
+const W = model.width * UNITS_PER_M;
 
-/** Borde interior: la línea de flotación, a 22 cm del borde. */
-const INSET = 22;
+const x = CENTER_X - L / 2;
+const y = CENTER_Y - W / 2;
 
-const dimY = 470;
+/** ids únicos: hay varias piscinas en la misma página. */
+const uid = `pool-${model.shape}-${model.length}-${model.width}`.replace(/\./g, "_");
+
+/**
+ * Contorno del agua. La ovalada no es una elipse: el molde tiene un extremo
+ * más angosto (donde están los escalones) que se abre hacia un cuerpo redondo.
+ */
+function waterPath(): string {
+  if (model.shape === "rectangular") {
+    const r = Math.min(W * 0.12, 26);
+    return [
+      `M ${x + r} ${y}`,
+      `H ${x + L - r}`,
+      `Q ${x + L} ${y} ${x + L} ${y + r}`,
+      `V ${y + W - r}`,
+      `Q ${x + L} ${y + W} ${x + L - r} ${y + W}`,
+      `H ${x + r}`,
+      `Q ${x} ${y + W} ${x} ${y + W - r}`,
+      `V ${y + r}`,
+      `Q ${x} ${y} ${x + r} ${y}`,
+      "Z",
+    ].join(" ");
+  }
+
+  const a = W / 2; // semiancho del cuerpo
+  const n = a * 0.72; // semiancho del extremo angosto
+  const cy = CENTER_Y;
+  const px = (f: number) => x + L * f;
+
+  return [
+    `M ${x} ${cy}`,
+    `C ${x} ${cy - n * 0.78} ${px(0.03)} ${cy - n} ${px(0.13)} ${cy - n}`,
+    `L ${px(0.28)} ${cy - n}`,
+    `C ${px(0.4)} ${cy - n} ${px(0.45)} ${cy - a} ${px(0.62)} ${cy - a}`,
+    `C ${px(0.85)} ${cy - a} ${x + L} ${cy - a * 0.6} ${x + L} ${cy}`,
+    `C ${x + L} ${cy + a * 0.6} ${px(0.85)} ${cy + a} ${px(0.62)} ${cy + a}`,
+    `C ${px(0.45)} ${cy + a} ${px(0.4)} ${cy + n} ${px(0.28)} ${cy + n}`,
+    `L ${px(0.13)} ${cy + n}`,
+    `C ${px(0.03)} ${cy + n} ${x} ${cy + n * 0.78} ${x} ${cy}`,
+    "Z",
+  ].join(" ");
+}
+
+const d = waterPath();
+
+/**
+ * Escalones, siempre DENTRO del agua y en el extremo izquierdo.
+ * Se dibujan del más profundo al más alto: cada peldaño tapa al anterior,
+ * así que quedan bandas escalonadas con su borde marcado.
+ */
+const TREADS = 3;
+const TREAD_DEPTH = 0.32 * UNITS_PER_M; // profundidad de pisada de cada peldaño
+
+/** En la ovalada los escalones ocupan la parte angosta que sobresale. */
+const lobeLength = L * 0.26;
+const lobeHalf = (W / 2) * 0.72;
+
+const treads = Array.from({ length: TREADS }, (_, i) => TREADS - i).map((k) => ({
+  k,
+  // rectangular: banda de ancho completo
+  width: TREAD_DEPTH * k,
+  // ovalada: arcos que siguen la curva del extremo angosto
+  rx: (lobeLength * k) / TREADS,
+  ry: lobeHalf * 1.08,
+}));
+
+const dimY = 478;
 const label = `${num(model.length)} m`;
 const alt = `Plano en planta de piscina ${model.shape} de ${num(model.length)} por ${num(model.width)} metros`;
 ---
 
 <svg viewBox={`0 0 ${VB_W} ${VB_H}`} role="img" aria-label={alt} class={className}>
-  <line class="plan-center" x1="20" y1={CENTER_Y} x2={VB_W - 20} y2={CENTER_Y}></line>
+  <defs>
+    <linearGradient id={`${uid}-water`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" class="plan-water-light"></stop>
+      <stop offset="1" class="plan-water-deep"></stop>
+    </linearGradient>
+    <clipPath id={`${uid}-clip`}>
+      <path d={d}></path>
+    </clipPath>
+    <filter id={`${uid}-shadow`} x="-10%" y="-15%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="7" stdDeviation="9" class="plan-shadow"></feDropShadow>
+    </filter>
+  </defs>
 
-  {
-    model.shape === "ovalada" ? (
-      <>
-        <ellipse class="plan-shape" cx={CENTER_X} cy={CENTER_Y} rx={w / 2} ry={h / 2} />
-        <ellipse
-          class="plan-inner"
-          cx={CENTER_X}
-          cy={CENTER_Y}
-          rx={w / 2 - INSET}
-          ry={h / 2 - INSET}
-        />
-      </>
-    ) : (
-      <>
-        <rect class="plan-shape" x={x} y={y} width={w} height={h} rx="34" />
-        <rect
-          class="plan-inner"
-          x={x + INSET}
-          y={y + INSET}
-          width={w - INSET * 2}
-          height={h - INSET * 2}
-          rx="20"
-        />
-      </>
-    )
-  }
+  <!-- Coronamiento: el mismo contorno con un trazo grueso es un offset exacto. -->
+  <path
+    class="plan-coping-edge"
+    d={d}
+    stroke-width={COPING * 2 + 3}
+    stroke-linejoin="round"
+    filter={`url(#${uid}-shadow)`}
+  ></path>
+  <path class="plan-coping" d={d} stroke-width={COPING * 2} stroke-linejoin="round"></path>
 
-  <line class="plan-dim" x1={x} y1={dimY} x2={x + w} y2={dimY}></line>
+  <!-- Agua -->
+  <path d={d} fill={`url(#${uid}-water)`}></path>
+
+  <!-- Escalones -->
+  <g clip-path={`url(#${uid}-clip)`}>
+    {
+      treads.map((t) =>
+        model.shape === "rectangular" ? (
+          <rect class={`plan-tread plan-tread-${t.k}`} x={x - 10} y={y - 10} width={t.width + 10} height={W + 20} />
+        ) : (
+          <ellipse class={`plan-tread plan-tread-${t.k}`} cx={x} cy={CENTER_Y} rx={t.rx} ry={t.ry} />
+        ),
+      )
+    }
+  </g>
+
+  <!-- Reflejo claro junto al borde -->
+  <path class="plan-water-rim" d={d}></path>
+
+  <line class="plan-dim" x1={x} y1={dimY} x2={x + L} y2={dimY}></line>
   <line class="plan-dim" x1={x} y1={dimY - 15} x2={x} y2={dimY + 15}></line>
-  <line class="plan-dim" x1={x + w} y1={dimY - 15} x2={x + w} y2={dimY + 15}></line>
-  <text class="plan-label" x={CENTER_X} y={dimY + 52} text-anchor="middle">{label}</text>
+  <line class="plan-dim" x1={x + L} y1={dimY - 15} x2={x + L} y2={dimY + 15}></line>
+  <text class="plan-label" x={CENTER_X} y={dimY + 50} text-anchor="middle">{label}</text>
 </svg>

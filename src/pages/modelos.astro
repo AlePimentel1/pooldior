@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import ModelCard from "../components/ModelCard.astro";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
-import { modelsByShape, gelCoatColors, models, waMessages } from "../data/site";
+import { modelsByShape, models, waMessages } from "../data/site";
 
 const groups = [
   { id: "rectangular", title: "Piscina Rectangular", items: modelsByShape.rectangular },
@@ -42,42 +42,13 @@ const groups = [
     ))
   }
 
-  <section class="bg-sand-100 py-14">
-    <div class="container-page">
-      <div class="flex flex-wrap items-center justify-between gap-6">
-        <div>
-          <h2 class="font-display text-xl text-ink">Tres terminaciones de gel-coat</h2>
-        </div>
-        <ul class="flex flex-wrap gap-3">
-          {
-            gelCoatColors.map((color) => (
-              <li class="flex items-center gap-3">
-                <span
-                  class="h-8 w-8 flex-none rounded-full ring-1 ring-inset ring-ink/10"
-                  style={`background-color:${color.hex}`}
-                  aria-hidden="true"
-                />
-                <span class="text-sm font-medium text-ink">{color.label}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <p class="mt-8 flex max-w-[68ch] flex-wrap items-center gap-3 text-sm text-ink/55">
-        <span>Todos los planos a escala 1:100</span>
-        <span class="h-px flex-1 bg-pool-200"></span>
-        <span>Superficie calculada sobre las medidas de catálogo</span>
-      </p>
-    </div>
-  </section>
-
   <section class="bg-navy-900 py-16 text-white">
     <div
       class="container-page flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between"
     >
       <div>
         <h2 class="max-w-xl font-display text-2xl md:text-3xl">
-          ¿No sabés cuál te entra en el fondo?
+          ¿No sabés qué modelo va en tu terreno?
         </h2>
         <p class="mt-2 text-sm text-white/70">
           Vamos al terreno, lo evaluamos y te decimos qué modelo conviene.
