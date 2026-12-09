@@ -5,6 +5,7 @@ import ModelCard from "../components/ModelCard.astro";
 import TestimonialCard from "../components/TestimonialCard.astro";
 import Icon from "../components/Icon.astro";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
+import HeroWater from "../components/HeroWater.astro";
 import {
   company,
   contact,
@@ -33,41 +34,27 @@ const homeReviews = reviews.slice(0, 3);
 
 <Layout title={company.name}>
   <!-- ══════════ Hero ══════════
-       Video real del sitio en producción sobre fondo navy. Sin gradiente
-       decorativo, sin blobs desenfocados, sin patrón de hexágonos. -->
-  <section class="relative isolate overflow-hidden bg-navy-900">
-    <video
-      class="absolute inset-0 -z-20 h-full w-full object-cover"
-      poster="/img/hero-poster.jpg"
-      autoplay
-      muted
-      loop
-      playsinline
-      aria-hidden="true"
-    >
-      <source src="/video/hero.mp4" type="video/mp4" />
-    </video>
-    <div
-      class="absolute inset-0 -z-10 bg-gradient-to-b from-navy-900/90 via-navy-900/80 to-navy-900/95"
-    >
-    </div>
+       Fondo: agua animada en WebGL, el mismo canvas de la página "Próximamente". -->
+  <section class="relative isolate overflow-hidden bg-pool-950">
+    <HeroWater />
 
     <div class="container-page relative pb-32 pt-36 md:pb-40 md:pt-44">
       <h1 class="max-w-[15ch] font-display text-4xl leading-[1.05] text-white sm:text-6xl md:text-7xl">
         Disfrutá de tu piscina <span class="text-pool-400">todo el año</span>
       </h1>
       <p class="mt-6 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
-        La única empresa integral en fabricación de piscinas del país. Fabricamos, colocamos,
-        mantenemos y damos servicio técnico nosotros mismos — de punta a punta, sin tercerizar.
+        La única empresa integral de piscinas del país.<br />
+        Fabricación, colocación, mantenimiento y servicio técnico.<br />
+        Sin depender de terceros.
       </p>
 
       <div class="mt-9 flex flex-wrap gap-3">
-        <WhatsAppButton message={waMessages.cotizacion} label="Solicitar cotización" />
+        <WhatsAppButton message={waMessages.cotizacion} label="Conocé más" />
         <a
           href="/modelos"
           class="rounded-md border border-white/45 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
         >
-          Ver los {models.length} modelos
+          Ver modelos
         </a>
       </div>
 
@@ -238,7 +225,7 @@ const homeReviews = reviews.slice(0, 3);
       <div class="flex flex-wrap items-end justify-between gap-6">
         <div class="max-w-2xl">
           <h2 class="font-display text-3xl text-ink md:text-4xl">
-            Lo que dicen quienes ya se están bañando
+            Lo que dicen nuestros clientes
           </h2>
         </div>
         <div class="flex items-center gap-3">
